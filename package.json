@@ -1,0 +1,7 @@
+{
+  "name": "irpf2026-socrates-lelis",
+  "version": "1.0.0",
+  "description": "Sistema de coleta de documentos IRPF 2026 — Sócrates de Sousa Lelis CRC/BA 029309",
+  "private": true,
+  "engines": { "node": ">=18" }
+}

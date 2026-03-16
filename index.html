@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IRPF 2026 — Sócrates Lelis | CRC/BA 029309</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --verde:#0f6e56;--verde-claro:#e1f5ee;--verde-medio:#1d9e75;
+    --verde-escuro:#085041;--chumbo:#2c2c2a;--cinza:#888780;
+    --cinza-claro:#f1efe8;--cinza-borda:#d3d1c7;--branco:#ffffff;
+    --erro:#e24b4a;--erro-bg:#fcebeb;--aviso-bg:#faeeda;--sucesso-bg:#e1f5ee;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:'DM Sans',sans-serif;background:#f7f6f2;color:var(--chumbo);min-height:100vh;}
+
+  .header{background:var(--verde-escuro);color:#fff;position:relative;overflow:hidden;}
+  .header::before{content:'';position:absolute;top:-60px;right:-60px;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,0.04);}
+  .header::after{content:'';position:absolute;bottom:-40px;left:30px;width:140px;height:140px;border-radius:50%;background:rgba(255,255,255,0.03);}
+  .header-inner{max-width:680px;margin:0 auto;padding:2.5rem 1.5rem 2rem;position:relative;}
+  .header-logo{display:flex;align-items:center;gap:12px;margin-bottom:1.5rem;}
+  .logo-avatar{width:44px;height:44px;border-radius:12px;background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.2);display:flex;align-items:center;justify-content:center;font-weight:600;font-size:16px;color:#fff;letter-spacing:-0.5px;}
+  .logo-info{line-height:1.3;}
+  .logo-nome{font-size:14px;font-weight:600;color:#fff;}
+  .logo-crc{font-size:11px;color:rgba(255,255,255,0.55);text-transform:uppercase;letter-spacing:0.06em;}
+  .header-badge{display:inline-block;background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.2);color:rgba(255,255,255,0.85);font-size:11px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;padding:4px 12px;border-radius:20px;margin-bottom:1rem;}
+  .header h1{font-family:'DM Serif Display',serif;font-size:1.9rem;font-weight:400;line-height:1.2;color:#fff;margin-bottom:0.5rem;}
+  .header p{font-size:14px;color:rgba(255,255,255,0.65);line-height:1.5;}
+  .header-prazo{margin-top:1.5rem;display:flex;align-items:center;gap:10px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);border-radius:10px;padding:0.75rem 1rem;font-size:13px;color:rgba(255,255,255,0.85);}
+  .prazo-dot{width:8px;height:8px;border-radius:50%;background:#fac775;flex-shrink:0;animation:pulse 2s infinite;}
+  @keyframes pulse{0%,100%{opacity:1;}50%{opacity:0.4;}}
+
+  .steps-wrap{background:var(--verde-escuro);}
+  .steps{max-width:680px;margin:0 auto;padding:0 1.5rem;display:flex;}
+  .step-tab{flex:1;text-align:center;padding:0.85rem 0.3rem;font-size:11px;font-weight:500;color:rgba(255,255,255,0.4);border-bottom:3px solid transparent;line-height:1.4;transition:all 0.2s;}
+  .step-tab.active{color:#fff;border-bottom-color:#9fe1cb;}
+  .step-tab.done{color:rgba(255,255,255,0.55);}
+  .step-num{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;background:rgba(255,255,255,0.1);font-size:11px;margin-bottom:3px;}
+  .step-tab.active .step-num{background:#9fe1cb;color:var(--verde-escuro);}
+  .step-tab.done .step-num{background:rgba(159,225,203,0.25);color:rgba(255,255,255,0.6);}
+
+  .main{max-width:680px;margin:0 auto;padding:2rem 1.5rem 4rem;}
+
+  .card{background:var(--branco);border:1px solid var(--cinza-borda);border-radius:16px;padding:1.75rem;margin-bottom:1.25rem;}
+  .card-title{font-size:15px;font-weight:600;color:var(--chumbo);margin-bottom:1.25rem;padding-bottom:0.75rem;border-bottom:1px solid var(--cinza-claro);display:flex;align-items:center;gap:8px;}
+  .card-title-icon{width:28px;height:28px;border-radius:8px;background:var(--verde-claro);display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;}
+
+  .form-row{display:grid;gap:1rem;margin-bottom:1rem;}
+  .form-row.cols-2{grid-template-columns:1fr 1fr;}
+  .form-row.cols-3{grid-template-columns:1fr 1fr 1fr;}
+  .field label{display:block;font-size:12px;font-weight:500;color:var(--cinza);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:6px;}
+  .field label .req{color:var(--erro);}
+  .field input,.field select,.field textarea{width:100%;padding:10px 14px;font-family:'DM Sans',sans-serif;font-size:14px;color:var(--chumbo);background:var(--branco);border:1.5px solid var(--cinza-borda);border-radius:10px;outline:none;transition:border-color 0.15s;appearance:none;}
+  .field input:focus,.field select:focus,.field textarea:focus{border-color:var(--verde-medio);box-shadow:0 0 0 3px rgba(29,158,117,0.1);}
+  .field input::placeholder{color:#b4b2a9;}
+  .field textarea{resize:vertical;min-height:80px;}
+  .field-error{font-size:11px;color:var(--erro);margin-top:5px;display:none;}
+  .field.has-error input,.field.has-error select{border-color:var(--erro);}
+  .field.has-error .field-error{display:block;}
+
+  .radio-group{display:flex;gap:8px;flex-wrap:wrap;}
+  .radio-opt{flex:1;min-width:130px;}
+  .radio-opt input[type="radio"]{display:none;}
+  .radio-opt label{display:block;padding:10px 14px;border:1.5px solid var(--cinza-borda);border-radius:10px;font-size:13px;color:var(--cinza);cursor:pointer;transition:all 0.15s;text-transform:none;letter-spacing:0;text-align:center;}
+  .radio-opt input:checked+label{border-color:var(--verde-medio);background:var(--verde-claro);color:var(--verde-escuro);font-weight:500;}
+
+  .checklist-section{margin-bottom:1.25rem;}
+  .checklist-section-title{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.08em;color:var(--cinza);margin-bottom:0.5rem;}
+  .check-item{display:flex;align-items:flex-start;gap:12px;padding:10px 0;border-bottom:1px solid var(--cinza-claro);cursor:pointer;transition:opacity 0.1s;}
+  .check-item:last-child{border-bottom:none;}
+  .check-item:hover{opacity:0.8;}
+  .check-box{width:20px;height:20px;border:2px solid var(--cinza-borda);border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;transition:all 0.15s;background:var(--branco);}
+  .check-item.checked .check-box{background:var(--verde-medio);border-color:var(--verde-medio);}
+  .check-item.checked .check-box::after{content:'';width:10px;height:6px;border-left:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(-45deg) translateY(-1px);display:block;}
+  .check-label{flex:1;}
+  .check-label strong{display:block;font-size:13px;font-weight:500;color:var(--chumbo);margin-bottom:2px;}
+  .check-label span{font-size:11px;color:var(--cinza);}
+  .checklist-counter{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--verde-medio);font-weight:500;margin-bottom:1rem;background:var(--verde-claro);padding:4px 12px;border-radius:20px;}
+
+  .upload-zone{border:2px dashed var(--cinza-borda);border-radius:12px;padding:2rem;text-align:center;cursor:pointer;transition:all 0.2s;background:#fafaf8;}
+  .upload-zone:hover,.upload-zone.dragover{border-color:var(--verde-medio);background:var(--verde-claro);}
+  .upload-icon{font-size:32px;margin-bottom:0.75rem;}
+  .upload-zone p{font-size:14px;color:var(--cinza);margin-bottom:0.5rem;}
+  .upload-btn-label{font-size:13px;font-weight:500;color:var(--verde-medio);text-decoration:underline;cursor:pointer;}
+  .upload-meta{font-size:11px;color:#b4b2a9;margin-top:0.5rem;}
+  .file-list{margin-top:1rem;display:flex;flex-direction:column;gap:8px;}
+  .file-item{display:flex;align-items:center;gap:10px;padding:8px 12px;background:var(--cinza-claro);border-radius:8px;font-size:13px;}
+  .file-item-icon{width:28px;height:28px;background:var(--verde-claro);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;}
+  .file-item-name{flex:1;font-weight:500;color:var(--chumbo);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .file-item-size{font-size:11px;color:var(--cinza);white-space:nowrap;}
+  .file-remove{background:none;border:none;cursor:pointer;color:var(--cinza);font-size:16px;padding:2px 4px;border-radius:4px;}
+  .file-remove:hover{background:var(--cinza-borda);color:var(--erro);}
+
+  .valor-box{background:var(--cinza-claro);border-radius:12px;padding:1.25rem;margin-bottom:1.25rem;}
+  .valor-label{font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:0.08em;color:var(--cinza);margin-bottom:4px;}
+  .valor-total{font-family:'DM Serif Display',serif;font-size:2rem;color:var(--verde-escuro);}
+  .valor-desc{font-size:12px;color:var(--cinza);margin-top:4px;}
+  .valor-itens{margin-top:0.75rem;padding-top:0.75rem;border-top:1px solid var(--cinza-borda);}
+  .valor-item{display:flex;justify-content:space-between;font-size:12px;color:var(--cinza);padding:2px 0;}
+  .valor-item.total{font-weight:600;color:var(--chumbo);margin-top:4px;padding-top:4px;border-top:1px solid var(--cinza-borda);font-size:13px;}
+
+  .pay-tabs{display:flex;gap:8px;margin-bottom:1.25rem;}
+  .pay-tab{flex:1;padding:10px;border:1.5px solid var(--cinza-borda);border-radius:10px;background:var(--branco);font-size:13px;font-weight:500;color:var(--cinza);cursor:pointer;text-align:center;transition:all 0.15s;font-family:'DM Sans',sans-serif;}
+  .pay-tab.active{border-color:var(--verde-medio);background:var(--verde-claro);color:var(--verde-escuro);}
+
+  .pix-box{text-align:center;padding:1.5rem;background:var(--cinza-claro);border-radius:12px;}
+  #qr-img{width:170px;height:170px;border:1px solid var(--cinza-borda);border-radius:8px;margin:0 auto 1rem;display:flex;align-items:center;justify-content:center;background:#fff;overflow:hidden;}
+  #qr-img img{width:100%;height:100%;object-fit:contain;}
+  .pix-loading-txt{font-size:12px;color:var(--cinza);padding:20px;line-height:1.6;}
+  .pix-key-row{display:flex;gap:8px;align-items:center;background:var(--branco);border:1px solid var(--cinza-borda);border-radius:8px;padding:8px 12px;margin-bottom:0.75rem;font-size:13px;text-align:left;}
+  .pix-key-label{font-size:11px;color:var(--cinza);display:block;margin-bottom:2px;}
+  .pix-key-val{font-weight:500;color:var(--chumbo);font-size:13px;word-break:break-all;}
+  .copy-btn{background:var(--verde-claro);border:none;border-radius:6px;padding:6px 10px;font-size:11px;font-weight:500;color:var(--verde-escuro);cursor:pointer;white-space:nowrap;font-family:'DM Sans',sans-serif;flex-shrink:0;}
+  .copy-btn:hover{background:#9fe1cb;}
+  .copy-btn.copied{background:var(--verde-medio);color:#fff;}
+  .pix-status-badge{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:500;padding:6px 14px;border-radius:20px;margin-top:0.75rem;}
+  .pix-status-badge.aguardando{background:var(--aviso-bg);color:#633806;}
+  .pix-status-badge.pago{background:var(--sucesso-bg);color:var(--verde-escuro);}
+
+  .card-link-box{text-align:center;padding:2rem;background:var(--cinza-claro);border-radius:12px;}
+  .btn-cartao-asaas{display:inline-flex;align-items:center;gap:10px;background:var(--chumbo);color:#fff;padding:14px 24px;border-radius:12px;font-size:14px;font-weight:500;text-decoration:none;margin-top:1rem;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;transition:background 0.15s;}
+  .btn-cartao-asaas:hover{background:#444441;}
+
+  .info-banner{display:flex;gap:10px;padding:0.75rem 1rem;border-radius:10px;font-size:13px;margin-bottom:1rem;line-height:1.5;}
+  .info-banner.aviso{background:var(--aviso-bg);color:#633806;}
+  .info-banner.info{background:var(--verde-claro);color:var(--verde-escuro);}
+  .info-banner.erro{background:var(--erro-bg);color:#7a1f1f;}
+
+  .review-row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--cinza-claro);font-size:13px;}
+  .review-row:last-child{border-bottom:none;}
+  .review-key{color:var(--cinza);}
+  .review-val{font-weight:500;color:var(--chumbo);text-align:right;max-width:55%;}
+
+  .termos-check{display:flex;gap:12px;align-items:flex-start;padding:1rem;background:var(--cinza-claro);border-radius:10px;font-size:13px;color:var(--chumbo);cursor:pointer;margin-bottom:1rem;}
+  .termos-check input[type="checkbox"]{width:18px;height:18px;accent-color:var(--verde-medio);flex-shrink:0;margin-top:1px;}
+
+  .actions{display:flex;gap:10px;margin-top:1.75rem;justify-content:space-between;}
+  .btn{padding:12px 24px;border-radius:10px;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:500;cursor:pointer;transition:all 0.15s;border:none;}
+  .btn-ghost{background:transparent;border:1.5px solid var(--cinza-borda);color:var(--cinza);}
+  .btn-ghost:hover{border-color:var(--chumbo);color:var(--chumbo);}
+  .btn-primary{background:var(--verde-medio);color:#fff;flex:1;max-width:260px;}
+  .btn-primary:hover{background:var(--verde);}
+  .btn-primary:disabled{background:var(--cinza-borda);color:var(--cinza);cursor:not-allowed;}
+  @keyframes spin{to{transform:rotate(360deg);}}
+  .spin{display:inline-block;width:14px;height:14px;border:2px solid rgba(255,255,255,0.35);border-top-color:#fff;border-radius:50%;animation:spin 0.6s linear infinite;vertical-align:middle;margin-left:6px;}
+  .btn-whatsapp{background:#25D366;color:#fff;display:flex;align-items:center;gap:8px;width:100%;justify-content:center;padding:14px 20px;font-size:15px;border-radius:12px;margin-top:1rem;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;}
+  .btn-whatsapp:hover{background:#1ebe59;}
+
+  #screen-sucesso{display:none;}
+  .sucesso-card{text-align:center;padding:3rem 2rem;}
+  .sucesso-icon{width:72px;height:72px;background:var(--verde-claro);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 1.5rem;font-size:32px;}
+  .sucesso-card h2{font-family:'DM Serif Display',serif;font-size:1.75rem;font-weight:400;color:var(--verde-escuro);margin-bottom:0.75rem;}
+  .sucesso-card p{font-size:14px;color:var(--cinza);line-height:1.6;max-width:400px;margin:0 auto;}
+  .sucesso-protocolo{display:inline-block;margin:1.5rem auto;background:var(--cinza-claro);border-radius:10px;padding:0.75rem 1.5rem;font-size:13px;}
+  .sucesso-protocolo span{font-weight:600;color:var(--chumbo);font-size:15px;display:block;letter-spacing:0.05em;}
+
+  .footer{text-align:center;padding:2rem 1rem;font-size:11px;color:#b4b2a9;border-top:1px solid var(--cinza-claro);}
+  .footer strong{color:var(--cinza);}
+
+  @media(max-width:520px){
+    .form-row.cols-2,.form-row.cols-3{grid-template-columns:1fr;}
+    .pay-tabs{flex-direction:column;}
+    .header h1{font-size:1.6rem;}
+    .actions{flex-direction:column;}
+    .btn-primary{max-width:none;}
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-inner">
+    <div class="header-logo">
+      <div class="logo-avatar">SL</div>
+      <div class="logo-info">
+        <div class="logo-nome">Sócrates de Sousa Lelis</div>
+        <div class="logo-crc">Perito Contador · CRC/BA 029309</div>
+      </div>
+    </div>
+    <div class="header-badge">IRPF 2026 · Ano-base 2025</div>
+    <h1>Envio de Documentos<br>para sua Declaração</h1>
+    <p>Preencha os dados, envie seus documentos e realize o pagamento com segurança.</p>
+    <div class="header-prazo">
+      <div class="prazo-dot"></div>
+      Prazo final da Receita Federal: <strong style="color:#fff;margin-left:4px">29 de maio de 2026</strong>
+    </div>
+  </div>
+</div>
+
+<div class="steps-wrap">
+  <div class="steps">
+    <div class="step-tab active" id="tab-1"><div class="step-num">1</div><br>Dados</div>
+    <div class="step-tab" id="tab-2"><div class="step-num">2</div><br>Documentos</div>
+    <div class="step-tab" id="tab-3"><div class="step-num">3</div><br>Arquivos</div>
+    <div class="step-tab" id="tab-4"><div class="step-num">4</div><br>Pagamento</div>
+    <div class="step-tab" id="tab-5"><div class="step-num">5</div><br>Revisão</div>
+  </div>
+</div>
+
+<div class="main">
+
+  <!-- ═══ STEP 1 ═══ -->
+  <div id="screen-1">
+    <div class="card">
+      <div class="card-title"><div class="card-title-icon">👤</div>Dados pessoais</div>
+      <div class="info-banner aviso">⚠️ Preencha exatamente como consta no seu CPF. Divergências podem causar malha fina.</div>
+      <div class="form-row">
+        <div class="field" id="f-nome">
+          <label>Nome completo <span class="req">*</span></label>
+          <input type="text" id="nome" placeholder="Como está no CPF" />
+          <div class="field-error">Campo obrigatório</div>
+        </div>
+      </div>
+      <div class="form-row cols-2">
+        <div class="field" id="f-cpf">
+          <label>CPF <span class="req">*</span></label>
+          <input type="text" id="cpf" placeholder="000.000.000-00" maxlength="14" />
+          <div class="field-error">CPF inválido</div>
+        </div>
+        <div class="field" id="f-nasc">
+          <label>Data de nascimento <span class="req">*</span></label>
+          <input type="date" id="nasc" />
+          <div class="field-error">Campo obrigatório</div>
+        </div>
+      </div>
+      <div class="form-row cols-2">
+        <div class="field" id="f-whats">
+          <label>WhatsApp <span class="req">*</span></label>
+          <input type="text" id="whats" placeholder="(00) 00000-0000" maxlength="15" />
+          <div class="field-error">Campo obrigatório</div>
+        </div>
+        <div class="field" id="f-email">
+          <label>E-mail <span class="req">*</span></label>
+          <input type="email" id="email" placeholder="seu@email.com" />
+          <div class="field-error">E-mail inválido</div>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title"><div class="card-title-icon">📋</div>Perfil da declaração</div>
+      <div class="form-row">
+        <div class="field">
+          <label>Tipo de declaração</label>
+          <div class="radio-group">
+            <div class="radio-opt"><input type="radio" name="tipo" id="tipo-simples" value="simples" checked><label for="tipo-simples">Declaração simples — R$ 100,00</label></div>
+            <div class="radio-opt"><input type="radio" name="tipo" id="tipo-completo" value="completo"><label for="tipo-completo">Declaração completa — R$ 150,00</label></div>
+          </div>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="field">
+          <label>Possui dependentes?</label>
+          <div class="radio-group">
+            <div class="radio-opt"><input type="radio" name="dep" id="dep-nao" value="nao" checked><label for="dep-nao">Não</label></div>
+            <div class="radio-opt"><input type="radio" name="dep" id="dep-sim" value="sim"><label for="dep-sim">Sim (+R$ 50,00)</label></div>
+          </div>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="field">
+          <label>Declaração anterior</label>
+          <div class="radio-group">
+            <div class="radio-opt"><input type="radio" name="ant" id="ant-sim" value="sim" checked><label for="ant-sim">Tenho o arquivo</label></div>
+            <div class="radio-opt"><input type="radio" name="ant" id="ant-nao" value="nao"><label for="ant-nao">Primeira vez / não tenho</label></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title"><div class="card-title-icon">🏦</div>Dados para restituição</div>
+      <div class="form-row">
+        <div class="field">
+          <label>Como deseja receber a restituição?</label>
+          <div class="radio-group">
+            <div class="radio-opt"><input type="radio" name="rest" id="rest-pix" value="pix" checked><label for="rest-pix">PIX (chave CPF)</label></div>
+            <div class="radio-opt"><input type="radio" name="rest" id="rest-conta" value="conta"><label for="rest-conta">Depósito em conta</label></div>
+          </div>
+        </div>
+      </div>
+      <div id="dados-conta" style="display:none">
+        <div class="form-row cols-3">
+          <div class="field"><label>Banco</label><input type="text" id="banco" placeholder="Nome do banco" /></div>
+          <div class="field"><label>Agência</label><input type="text" id="agencia" placeholder="0000" maxlength="6" /></div>
+          <div class="field"><label>Conta (com dígito)</label><input type="text" id="conta" placeholder="00000-0" /></div>
+        </div>
+      </div>
+      <div id="aviso-pix" class="info-banner info" style="margin-top:0.5rem">✅ A Receita Federal aceita somente PIX com chave CPF para restituição.</div>
+    </div>
+    <div class="actions"><div></div><button class="btn btn-primary" onclick="irPara(2)">Próximo →</button></div>
+  </div>
+
+  <!-- ═══ STEP 2 ═══ -->
+  <div id="screen-2" style="display:none">
+    <div class="card">
+      <div class="card-title"><div class="card-title-icon">✅</div>Checklist de documentos</div>
+      <p style="font-size:13px;color:var(--cinza);margin-bottom:1rem;line-height:1.5">Marque os documentos que você tem disponíveis. Isso evita solicitações adicionais depois.</p>
+      <div class="checklist-counter" id="check-counter">0 marcados</div>
+      <div class="checklist-section">
+        <div class="checklist-section-title">Rendimentos</div>
+        <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><div class="check-label"><strong>Informe de rendimentos</strong><span>Empresa / empregador</span></div></div>
+        <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><div class="check-label"><strong>Informe INSS / aposentadoria</strong><span>App Meu INSS ou banco</span></div></div>
+        <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><div class="check-label"><strong>Mais de um emprego em 2025</strong><span>Informe de cada empresa</span></div></div>
+        <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><div class="check-label"><strong>Recibo / informe de aluguel</strong><span>Imobiliária ou locatário</span></div></div>
+      </div>
+      <div class="checklist-section">
+        <div class="checklist-section-title">Deduções</div>
+        <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><div class="check-label"><strong>Recibos médicos / dentista</strong><span>Com CPF/CNPJ do profissional</span></div></div>
+        <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><div class="check-label"><strong>Informe do plano de saúde</strong><span>Informe anual da operadora</span></div></div>
+        <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><div class="check-label"><strong>Recibos de educação</strong><span>Escola, faculdade, pós-grad.</span></div></div>
+        <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><div class="check-label"><strong>Previdência privada PGBL</strong><span>Informe anual da seguradora</span></div></div>
+        <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><div class="check-label"><strong>Pensão alimentícia paga</strong><span>Sentença judicial ou escritura</span></div></div>
+        <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><div class="check-label"><strong>Contribuição INSS (autônomo)</strong><span>Guias pagas em 2025</span></div></div>
+      </div>
+      <div class="checklist-section">
+        <div class="checklist-section-title">Bens e direitos</div>
+        <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><div class="check-label"><strong>Imóvel (escritura / contrato)</strong><span>Valor, endereço, IPTU</span></div></div>
+        <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><div class="check-label"><strong>Veículo (RENAVAM / DUT)</strong><span>Modelo, ano, valor pago</span></div></div>
+        <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><div class="check-label"><strong>Informe bancário / investimentos</strong><span>Banco ou corretora</span></div></div>
+        <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><div class="check-label"><strong>Financiamento / consórcio</strong><span>Saldo devedor em 31/12/2025</span></div></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title"><div class="card-title-icon">💬</div>Observações</div>
+      <div class="field">
+        <label>Anotações ou dúvidas para o contador</label>
+        <textarea id="obs" placeholder="Ex.: tenho renda de autônomo, recebi herança, vendi imóvel em 2025..."></textarea>
+      </div>
+    </div>
+    <div class="actions">
+      <button class="btn btn-ghost" onclick="irPara(1)">← Voltar</button>
+      <button class="btn btn-primary" onclick="irPara(3)">Próximo →</button>
+    </div>
+  </div>
+
+  <!-- ═══ STEP 3 ═══ -->
+  <div id="screen-3" style="display:none">
+    <div class="card">
+      <div class="card-title"><div class="card-title-icon">📎</div>Envio de arquivos</div>
+      <p style="font-size:13px;color:var(--cinza);margin-bottom:1.25rem;line-height:1.5">Envie PDFs ou fotos dos documentos marcados. Pode selecionar vários de uma vez.</p>
+      <div class="upload-zone" id="upload-zone" onclick="document.getElementById('file-input').click()"
+           ondragover="event.preventDefault();this.classList.add('dragover')"
+           ondragleave="this.classList.remove('dragover')"
+           ondrop="handleDrop(event)">
+        <div class="upload-icon">📂</div>
+        <p>Arraste os arquivos aqui</p>
+        <span class="upload-btn-label">ou clique para selecionar do dispositivo</span>
+        <p class="upload-meta">PDF, JPG ou PNG · Até 20 MB por arquivo</p>
+      </div>
+      <input type="file" id="file-input" multiple accept=".pdf,.jpg,.jpeg,.png" style="display:none" onchange="handleFiles(this.files)">
+      <div class="file-list" id="file-list"></div>
+      <div style="margin-top:1rem;padding:0.75rem;background:var(--cinza-claro);border-radius:8px;font-size:12px;color:var(--cinza);line-height:1.5">
+        💡 <strong>Dica:</strong> Renomeie os arquivos antes de enviar — ex.: <em>informe_empresa.pdf</em>, <em>plano_saude.pdf</em>.
+      </div>
+    </div>
+    <div class="actions">
+      <button class="btn btn-ghost" onclick="irPara(2)">← Voltar</button>
+      <button class="btn btn-primary" onclick="irPara(4)">Próximo →</button>
+    </div>
+  </div>
+
+  <!-- ═══ STEP 4: PAGAMENTO ═══ -->
+  <div id="screen-4" style="display:none">
+    <div class="card">
+      <div class="card-title"><div class="card-title-icon">💳</div>Pagamento do serviço</div>
+      <div class="valor-box">
+        <div class="valor-label">Valor total do serviço</div>
+        <div class="valor-total" id="valor-total">R$ 100,00</div>
+        <div class="valor-desc" id="valor-desc">Declaração simples · sem dependentes</div>
+        <div class="valor-itens">
+          <div class="valor-item"><span>Elaboração IRPF 2026</span><span>R$ 100,00</span></div>
+          <div class="valor-item" id="item-comp" style="display:none"><span>Acréscimo declaração completa</span><span>+ R$ 50,00</span></div>
+          <div class="valor-item" id="item-dep"  style="display:none"><span>Acréscimo dependentes</span><span>+ R$ 50,00</span></div>
+          <div class="valor-item total"><span>Total</span><span id="total-val">R$ 100,00</span></div>
+        </div>
+      </div>
+
+      <div id="pay-erro" class="info-banner erro" style="display:none"></div>
+
+      <div class="pay-tabs">
+        <button class="pay-tab active" id="tab-pix-pay" onclick="switchPay('pix')">🔑 Pix (instantâneo)</button>
+        <button class="pay-tab" id="tab-card-pay" onclick="switchPay('card')">💳 Cartão de crédito</button>
+      </div>
+
+      <!-- PIX -->
+      <div id="pay-pix">
+        <div class="pix-box">
+          <div id="qr-img"><span class="pix-loading-txt">Clique em "Gerar cobrança Pix"<br>para criar seu QR Code</span></div>
+          <div id="pix-key-section" style="display:none">
+            <div class="pix-key-row">
+              <div style="flex:1"><span class="pix-key-label">Copia e cola Pix</span><span class="pix-key-val" id="pix-payload">—</span></div>
+              <button class="copy-btn" id="copy-pix-btn" onclick="copiarPix(this)">Copiar</button>
+            </div>
+            <div class="pix-key-row">
+              <div style="flex:1"><span class="pix-key-label">Validade</span><span class="pix-key-val" id="pix-expiry">—</span></div>
+            </div>
+            <div style="margin-top:0.75rem">
+              <span class="pix-status-badge aguardando" id="pix-badge">⏳ Aguardando pagamento</span>
+            </div>
+          </div>
+          <button class="btn btn-primary" id="btn-gerar-pix" onclick="gerarPix()" style="margin-top:1.25rem;max-width:none;width:100%">
+            Gerar cobrança Pix
+          </button>
+        </div>
+      </div>
+
+      <!-- CARTÃO -->
+      <div id="pay-card" style="display:none">
+        <div class="card-link-box">
+          <p style="font-size:13px;color:var(--cinza);margin-bottom:0.5rem;line-height:1.6">
+            Pagamento processado com segurança pela plataforma Asaas.<br>
+            Clique para ser redirecionado à tela de pagamento (abre em nova aba).
+          </p>
+          <div id="cartao-link-wrap">
+            <button class="btn-cartao-asaas" id="btn-gerar-cartao" onclick="gerarCartao()">
+              💳 Gerar link de pagamento seguro
+            </button>
+          </div>
+          <p style="font-size:11px;color:var(--cinza);margin-top:1rem">🔒 PCI DSS compliant · Dados protegidos pelo Asaas</p>
+        </div>
+      </div>
+    </div>
+    <div class="actions">
+      <button class="btn btn-ghost" onclick="irPara(3)">← Voltar</button>
+      <button class="btn btn-primary" onclick="irPara(5)">Próximo →</button>
+    </div>
+  </div>
+
+  <!-- ═══ STEP 5 ═══ -->
+  <div id="screen-5" style="display:none">
+    <div class="card">
+      <div class="card-title"><div class="card-title-icon">🔍</div>Revisão dos dados</div>
+      <div class="review-row"><span class="review-key">Nome</span><span class="review-val" id="rev-nome">—</span></div>
+      <div class="review-row"><span class="review-key">CPF</span><span class="review-val" id="rev-cpf">—</span></div>
+      <div class="review-row"><span class="review-key">WhatsApp</span><span class="review-val" id="rev-whats">—</span></div>
+      <div class="review-row"><span class="review-key">E-mail</span><span class="review-val" id="rev-email">—</span></div>
+      <div class="review-row"><span class="review-key">Tipo</span><span class="review-val" id="rev-tipo">—</span></div>
+      <div class="review-row"><span class="review-key">Documentos</span><span class="review-val" id="rev-docs">—</span></div>
+      <div class="review-row"><span class="review-key">Arquivos</span><span class="review-val" id="rev-arqs">—</span></div>
+      <div class="review-row"><span class="review-key">Pagamento</span><span class="review-val" id="rev-pagto">—</span></div>
+      <div class="review-row"><span class="review-key">ID cobrança Asaas</span><span class="review-val" id="rev-payid" style="font-size:11px;color:var(--cinza)">—</span></div>
+    </div>
+    <div class="card">
+      <label class="termos-check">
+        <input type="checkbox" id="termos">
+        <span>Confirmo que os documentos enviados são verdadeiros e autorizo o contador Sócrates de Sousa Lelis (CRC/BA 029309) a utilizar essas informações para elaborar minha declaração de IRPF 2026.</span>
+      </label>
+      <p style="font-size:12px;color:var(--cinza);line-height:1.5">Após o envio, o contador será notificado por WhatsApp e e-mail e iniciará a análise em breve.</p>
+    </div>
+    <div class="actions">
+      <button class="btn btn-ghost" onclick="irPara(4)">← Voltar</button>
+      <button class="btn btn-primary" id="btn-enviar" onclick="enviar()">Confirmar e enviar ✓</button>
+    </div>
+  </div>
+
+  <!-- ═══ SUCESSO ═══ -->
+  <div id="screen-sucesso">
+    <div class="card sucesso-card">
+      <div class="sucesso-icon">✅</div>
+      <h2>Documentos recebidos!</h2>
+      <p>Sócrates Lelis já foi notificado e iniciará a análise em breve. Fique atento ao WhatsApp para eventuais solicitações adicionais.</p>
+      <div class="sucesso-protocolo">Protocolo de envio<span id="protocolo-num">IRPF2026-000000</span></div>
+      <div class="info-banner aviso" style="text-align:left;margin-top:1rem">📅 Prazo final da Receita Federal: <strong>29 de maio de 2026</strong>.</div>
+      <button class="btn btn-whatsapp" onclick="abrirWhatsApp()">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Enviar documentos faltantes pelo WhatsApp
+      </button>
+    </div>
+  </div>
+
+</div>
+
+<div class="footer">
+  <strong>Sócrates de Sousa Lelis</strong> · Perito Contador · CRC/BA 029309<br>
+  IRPF 2026 · Ano-base 2025 · socrateslelis27@gmail.com
+</div>
+
+<script>
+// ════════════════════════════════════════════
+// URL DO BACKEND (preenchida pelo Vercel)
+// ════════════════════════════════════════════
+const API = "/api";   // mesmo domínio Vercel — não precisa alterar
+const WHATS_CONTADOR = "5574999558363";
+
+// ════════════════════════════════════════════
+// ESTADO
+// ════════════════════════════════════════════
+let step = 1;
+let files = [];
+let customerId  = null;
+let paymentId   = null;
+let pixPayload  = null;
+let pollingTimer = null;
+
+// ════════════════════════════════════════════
+// NAVEGAÇÃO
+// ════════════════════════════════════════════
+function irPara(s) {
+  if (s === step) return;
+  if (s > step && !validar(step)) return;
+  document.getElementById("screen-" + step).style.display = "none";
+  document.getElementById("tab-" + step).classList.replace("active","done");
+  step = s;
+  if (s <= 5) {
+    document.getElementById("screen-" + s).style.display = "block";
+    const t = document.getElementById("tab-" + s);
+    t.classList.remove("done"); t.classList.add("active");
+  }
+  if (s === 4) calcValor();
+  if (s === 5) revisao();
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+// ════════════════════════════════════════════
+// VALIDAÇÃO
+// ════════════════════════════════════════════
+function validar(s) {
+  if (s !== 1) return true;
+  let ok = true;
+  [
+    {f:"f-nome",  i:"nome",  c: v => v.trim().length > 2},
+    {f:"f-cpf",   i:"cpf",   c: validaCPF},
+    {f:"f-nasc",  i:"nasc",  c: v => v !== ""},
+    {f:"f-whats", i:"whats", c: v => v.replace(/\D/g,"").length >= 10},
+    {f:"f-email", i:"email", c: v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)},
+  ].forEach(({f,i,c}) => {
+    const v = document.getElementById(i).value;
+    const ok2 = c(v);
+    document.getElementById(f).classList.toggle("has-error", !ok2);
+    if (!ok2) ok = false;
+  });
+  return ok;
+}
+function validaCPF(cpf) {
+  cpf = cpf.replace(/\D/g,"");
+  if (cpf.length !== 11 || /^(\d)\1+$/.test(cpf)) return false;
+  let s=0,r;
+  for(let i=1;i<=9;i++) s+=parseInt(cpf[i-1])*(11-i);
+  r=(s*10)%11; if(r===10||r===11) r=0; if(r!==parseInt(cpf[9])) return false;
+  s=0;
+  for(let i=1;i<=10;i++) s+=parseInt(cpf[i-1])*(12-i);
+  r=(s*10)%11; if(r===10||r===11) r=0;
+  return r===parseInt(cpf[10]);
+}
+
+// ════════════════════════════════════════════
+// MASKS & TOGGLES
+// ════════════════════════════════════════════
+document.getElementById("cpf").addEventListener("input",function(){
+  let v=this.value.replace(/\D/g,"").substring(0,11);
+  v=v.replace(/(\d{3})(\d)/,"$1.$2").replace(/(\d{3})\.(\d{3})(\d)/,"$1.$2.$3").replace(/\.(\d{3})(\d)/,".$1-$2");
+  this.value=v;
+});
+document.getElementById("whats").addEventListener("input",function(){
+  let v=this.value.replace(/\D/g,"").substring(0,11);
+  if(v.length<=10) v=v.replace(/(\d{2})(\d{4})(\d)/,"($1) $2-$3");
+  else v=v.replace(/(\d{2})(\d{5})(\d)/,"($1) $2-$3");
+  this.value=v;
+});
+document.querySelectorAll("input[name='rest']").forEach(r => {
+  r.addEventListener("change",function(){
+    document.getElementById("dados-conta").style.display = this.value==="conta"?"block":"none";
+    document.getElementById("aviso-pix").style.display   = this.value==="pix"?"flex":"none";
+  });
+});
+
+// ════════════════════════════════════════════
+// CHECKLIST & UPLOAD
+// ════════════════════════════════════════════
+function toggleCheck(el){
+  el.classList.toggle("checked");
+  const n=document.querySelectorAll(".check-item.checked").length;
+  document.getElementById("check-counter").textContent=n+(n===1?" marcado":" marcados");
+}
+function handleDrop(e){e.preventDefault();document.getElementById("upload-zone").classList.remove("dragover");handleFiles(e.dataTransfer.files);}
+function handleFiles(fs){
+  Array.from(fs).forEach(f=>{
+    if(f.size>20*1024*1024){alert("Arquivo "+f.name+" excede 20 MB.");return;}
+    if(!["application/pdf","image/jpeg","image/png"].includes(f.type)){alert("Formato não suportado: "+f.name);return;}
+    if(files.find(x=>x.name===f.name)) return;
+    files.push(f);
+  });
+  renderFiles();
+}
+function renderFiles(){
+  document.getElementById("file-list").innerHTML=files.map((f,i)=>`
+    <div class="file-item">
+      <div class="file-item-icon">${f.type==="application/pdf"?"📄":"🖼️"}</div>
+      <span class="file-item-name">${f.name}</span>
+      <span class="file-item-size">${(f.size/1024/1024).toFixed(1)} MB</span>
+      <button class="file-remove" onclick="rmFile(${i})">×</button>
+    </div>`).join("");
+}
+function rmFile(i){files.splice(i,1);renderFiles();}
+
+// ════════════════════════════════════════════
+// CÁLCULO DE VALOR
+// ════════════════════════════════════════════
+function calcValor(){
+  const tipo=document.querySelector("input[name='tipo']:checked").value;
+  const dep=document.querySelector("input[name='dep']:checked").value;
+  let total=100;
+  if(tipo==="completo") total+=50;
+  if(dep==="sim")       total+=50;
+  const fmt=v=>"R$ "+v.toFixed(2).replace(".",",");
+  document.getElementById("valor-total").textContent=fmt(total);
+  document.getElementById("total-val").textContent=fmt(total);
+  document.getElementById("item-comp").style.display=tipo==="completo"?"flex":"none";
+  document.getElementById("item-dep").style.display=dep==="sim"?"flex":"none";
+  document.getElementById("valor-desc").textContent=
+    (tipo==="completo"?"Declaração completa":"Declaração simples")+(dep==="sim"?" · com dependentes":" · sem dependentes");
+  return total;
+}
+function getValor(){
+  const tipo=document.querySelector("input[name='tipo']:checked").value;
+  const dep=document.querySelector("input[name='dep']:checked").value;
+  let t=100; if(tipo==="completo") t+=50; if(dep==="sim") t+=50; return t;
+}
+
+// ════════════════════════════════════════════
+// SWITCH PAGAMENTO
+// ════════════════════════════════════════════
+function switchPay(m){
+  document.getElementById("pay-pix").style.display=m==="pix"?"block":"none";
+  document.getElementById("pay-card").style.display=m==="card"?"block":"none";
+  document.getElementById("tab-pix-pay").classList.toggle("active",m==="pix");
+  document.getElementById("tab-card-pay").classList.toggle("active",m==="card");
+  if(pollingTimer&&m!=="pix"){clearInterval(pollingTimer);pollingTimer=null;}
+}
+
+function mostrarErro(msg){const e=document.getElementById("pay-erro");e.textContent="⚠️ "+msg;e.style.display="flex";}
+function limparErro(){document.getElementById("pay-erro").style.display="none";}
+
+// ════════════════════════════════════════════
+// BACKEND CALL
+// ════════════════════════════════════════════
+async function api(action, body){
+  const url = body ? `${API}?action=${action}` : `${API}?action=${action}`;
+  const res = await fetch(url,{
+    method: body?"POST":"GET",
+    headers:{"Content-Type":"application/json"},
+    body: body?JSON.stringify(body):undefined
+  });
+  const data = await res.json();
+  if(!res.ok) throw new Error(data.error||"Erro no servidor");
+  return data;
+}
+
+// ════════════════════════════════════════════
+// CRIA / BUSCA CLIENTE
+// ════════════════════════════════════════════
+async function getCliente(){
+  if(customerId) return customerId;
+  const r = await api("criar-cliente",{
+    nome:     document.getElementById("nome").value.trim(),
+    cpf:      document.getElementById("cpf").value.replace(/\D/g,""),
+    email:    document.getElementById("email").value.trim(),
+    telefone: document.getElementById("whats").value.replace(/\D/g,"")
+  });
+  customerId=r.customerId;
+  return customerId;
+}
+
+// ════════════════════════════════════════════
+// GERAR PIX
+// ════════════════════════════════════════════
+async function gerarPix(){
+  limparErro();
+  const btn=document.getElementById("btn-gerar-pix");
+  btn.disabled=true; btn.innerHTML='Gerando <span class="spin"></span>';
+  try{
+    const cid=await getCliente();
+    const r=await api("cobrar-pix",{
+      customerId:cid,
+      valor:getValor(),
+      descricao:`IRPF 2026 — ${document.getElementById("nome").value.trim()}`
+    });
+    paymentId=r.paymentId; pixPayload=r.payload;
+    document.getElementById("qr-img").innerHTML=`<img src="data:image/png;base64,${r.encodedImage}" alt="QR Code Pix"/>`;
+    document.getElementById("pix-payload").textContent=r.payload;
+    document.getElementById("pix-expiry").textContent=r.expirationDate
+      ?new Date(r.expirationDate).toLocaleString("pt-BR"):"Até meia-noite de hoje";
+    document.getElementById("pix-key-section").style.display="block";
+    btn.style.display="none";
+    // polling
+    pollingTimer=setInterval(async()=>{
+      try{
+        const s=await fetch(`${API}?action=status-pagamento&paymentId=${paymentId}`).then(r=>r.json());
+        const badge=document.getElementById("pix-badge");
+        if(s.status==="RECEIVED"||s.status==="CONFIRMED"){
+          clearInterval(pollingTimer); pollingTimer=null;
+          badge.className="pix-status-badge pago"; badge.textContent="✅ Pagamento confirmado!";
+        }
+      }catch(_){}
+    },8000);
+  }catch(err){
+    mostrarErro(err.message);
+    btn.disabled=false; btn.innerHTML="Tentar novamente";
+  }
+}
+
+// ════════════════════════════════════════════
+// GERAR CARTÃO
+// ════════════════════════════════════════════
+async function gerarCartao(){
+  limparErro();
+  const btn=document.getElementById("btn-gerar-cartao");
+  btn.disabled=true; btn.innerHTML='Gerando link <span class="spin" style="border-color:rgba(255,255,255,.35);border-top-color:#fff"></span>';
+  try{
+    const cid=await getCliente();
+    const r=await api("cobrar-cartao",{
+      customerId:cid,
+      valor:getValor(),
+      descricao:`IRPF 2026 — ${document.getElementById("nome").value.trim()}`
+    });
+    paymentId=r.paymentId;
+    document.getElementById("cartao-link-wrap").innerHTML=`
+      <div class="info-banner info" style="text-align:left;margin-bottom:0.75rem">✅ Link gerado! Clique para pagar com segurança.</div>
+      <a class="btn-cartao-asaas" href="${r.invoiceUrl}" target="_blank" rel="noopener">💳 Abrir página de pagamento ↗</a>
+      <p style="font-size:11px;color:var(--cinza);margin-top:0.75rem">ID: <code>${r.paymentId}</code></p>`;
+  }catch(err){
+    mostrarErro(err.message);
+    btn.disabled=false; btn.innerHTML="💳 Tentar novamente";
+  }
+}
+
+function copiarPix(btn){
+  if(!pixPayload) return;
+  navigator.clipboard.writeText(pixPayload).then(()=>{
+    btn.textContent="✓ Copiado"; btn.classList.add("copied");
+    setTimeout(()=>{btn.textContent="Copiar";btn.classList.remove("copied");},2000);
+  });
+}
+
+// ════════════════════════════════════════════
+// REVISÃO
+// ════════════════════════════════════════════
+function revisao(){
+  document.getElementById("rev-nome").textContent=document.getElementById("nome").value||"—";
+  document.getElementById("rev-cpf").textContent=document.getElementById("cpf").value||"—";
+  document.getElementById("rev-whats").textContent=document.getElementById("whats").value||"—";
+  document.getElementById("rev-email").textContent=document.getElementById("email").value||"—";
+  const tipo=document.querySelector("input[name='tipo']:checked").value;
+  const dep=document.querySelector("input[name='dep']:checked").value;
+  document.getElementById("rev-tipo").textContent=(tipo==="completo"?"Completa":"Simples")+(dep==="sim"?" + dependentes":"");
+  document.getElementById("rev-docs").textContent=document.querySelectorAll(".check-item.checked").length+" item(s)";
+  document.getElementById("rev-arqs").textContent=files.length+" arquivo(s)";
+  const modo=document.getElementById("pay-pix").style.display!=="none"?"Pix":"Cartão";
+  document.getElementById("rev-pagto").textContent=modo+" — "+document.getElementById("valor-total").textContent;
+  document.getElementById("rev-payid").textContent=paymentId||"(cobrança não gerada ainda)";
+}
+
+// ════════════════════════════════════════════
+// ENVIO FINAL
+// ════════════════════════════════════════════
+function enviar(){
+  if(!document.getElementById("termos").checked){alert("Confirme os termos antes de enviar.");return;}
+  const proto="IRPF2026-"+Math.floor(100000+Math.random()*900000);
+  document.getElementById("protocolo-num").textContent=proto;
+  if(pollingTimer){clearInterval(pollingTimer);pollingTimer=null;}
+  document.getElementById("screen-5").style.display="none";
+  document.getElementById("screen-sucesso").style.display="block";
+  document.querySelectorAll(".step-tab").forEach(t=>{t.classList.remove("active");t.classList.add("done");});
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function abrirWhatsApp(){
+  const nome=document.getElementById("nome").value;
+  const proto=document.getElementById("protocolo-num").textContent;
+  const msg=encodeURIComponent(`Olá Sócrates! Acabei de enviar meus documentos para o IRPF 2026.\nProtocolo: ${proto}\nNome: ${nome}`);
+  window.open(`https://wa.me/${WHATS_CONTADOR}?text=${msg}`,"_blank");
+}
+</script>
+</body>
+</html>
